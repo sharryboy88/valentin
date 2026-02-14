@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Valentine Unfold | Für meine Liebe</title>
+<link href="css/main.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&amp;family=Lato:wght@300;400;700;900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script async="" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fvalentine8317back.builtwithrocket.new&amp;_be=https%3A%2F%2Fappanalytics.rocket.new&amp;_v=0.1.17" type="module"></script>
+<script defer="" src="https://static.rocket.new/rocket-shot.js?v=0.0.2" type="module"></script>
+<!-- Mobile polish overrides (keeps the project build-free) -->
+<style>
+  /* 1) Timeline on mobile: move the line/dots to the left and give content breathing room */
+  @media (max-width: 640px) {
+    .timeline-container {
+      padding-left: 0.25rem; /* tiny nudge so the left rail isn't glued to the edge */
+    }
+    .timeline-line {
+      left: 18px !important;
+      transform: none !important;
+    }
+    .timeline-dot {
+      left: 18px !important;
+      transform: none !important;
+    }
+    .timeline-event {
+      align-items: flex-start !important;
+      margin-bottom: 2.25rem !important;
+    }
+    /* both normal + reverse events should look identical on mobile */
+    .timeline-event,
+    .timeline-event.flex-row-reverse {
+      flex-direction: column !important;
+    }
+    .timeline-content {
+      width: 100% !important;
+      text-align: left !important;
+      padding-left: 46px !important;
+      padding-right: 0 !important;
+    }
+    .timeline-content h3 {
+      font-size: clamp(18px, 5.2vw, 22px) !important;
+      line-height: 1.15 !important;
+    }
+    .timeline-content p {
+      font-size: clamp(13px, 3.7vw, 16px) !important;
+      line-height: 1.45 !important;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+  }
+
+  /* 2) Memory flip back captions: keep them inside the card on mobile */
+  .flip-card-back p {
+    padding: 6px 10px 10px;
+    font-size: clamp(10px, 2.7vw, 12px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body class="bg-black text-milk overflow-x-hidden">
+<!-- Floating Hearts Background -->
+<div aria-hidden="true" class="floating-hearts-container fixed inset-0 pointer-events-none z-0">
+<div class="floating-heart parallax-layer" data-speed="0.3" style="left: 10%; animation-delay: 0s;">❤</div>
+<div class="floating-heart parallax-layer" data-speed="0.5" style="left: 25%; animation-delay: 2s;">💕</div>
+<div class="floating-heart parallax-layer" data-speed="0.4" style="left: 45%; animation-delay: 4s;">💖</div>
+<div class="floating-heart parallax-layer" data-speed="0.6" style="left: 65%; animation-delay: 1s;">💗</div>
+<div class="floating-heart parallax-layer" data-speed="0.35" style="left: 80%; animation-delay: 3s;">💝</div>
+<div class="floating-heart parallax-layer" data-speed="0.45" style="left: 90%; animation-delay: 5s;">❤</div>
+<div class="floating-heart parallax-layer" data-speed="0.55" style="left: 15%; animation-delay: 6s;">💗</div>
+<div class="floating-heart parallax-layer" data-speed="0.4" style="left: 55%; animation-delay: 7s;">💕</div>
+<div class="floating-heart parallax-layer" data-speed="0.5" style="left: 75%; animation-delay: 8s;">💖</div>
+</div>
+<!-- Envelope Animation Stage -->
+<section class="envelope-stage relative w-full h-screen overflow-hidden">
+<div class="envelope-container absolute inset-0 flex items-center justify-center perspective-3d">
+<!-- 3D Envelope -->
+<div class="envelope transform-3d">
+<!-- Envelope Back (visible after flip) -->
+<div class="envelope-back absolute inset-0 rounded-lg border-2 border-blush/20">
+<svg class="w-full h-full" viewbox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="20" id="paper-grain" patternunits="userSpaceOnUse" width="20" x="0" y="0">
+<circle cx="2" cy="2" fill="rgba(255,229,229,0.05)" r="0.5"></circle>
+<circle cx="12" cy="8" fill="rgba(255,229,229,0.03)" r="0.3"></circle>
+<circle cx="18" cy="15" fill="rgba(255,229,229,0.04)" r="0.4"></circle>
+</pattern>
+</defs>
+<rect fill="#FFF8F0" height="300" stroke="#FFE5E5" stroke-width="2" width="400"></rect>
+<rect fill="url(#paper-grain)" height="300" width="400"></rect>
+<!-- Wax Seal -->
+<circle cx="200" cy="150" fill="#8B1538" opacity="0.9" r="30"></circle>
+<text fill="#FFF8F0" font-family="Playfair Display" font-size="24" font-weight="700" text-anchor="middle" x="200" y="160">I</text>
+</svg>
+</div>
+<!-- Envelope Top Flap (hinges from top) -->
+<div class="envelope-flap absolute inset-x-0 top-0 h-1/2 origin-top">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="liner-pattern" patternunits="userSpaceOnUse" width="40" x="0" y="0">
+<line opacity="0.3" stroke="#FFE5E5" stroke-width="0.5" x1="0" x2="40" y1="20" y2="20"></line>
+<line opacity="0.3" stroke="#FFE5E5" stroke-width="0.5" x1="20" x2="20" y1="0" y2="40"></line>
+</pattern>
+</defs>
+<polygon fill="#FFF8F0" points="0,0 400,0 200,150" stroke="#FFE5E5" stroke-width="2"></polygon>
+<polygon fill="url(#liner-pattern)" points="0,0 400,0 200,150"></polygon>
+</svg>
+</div>
+<!-- Letter Inside Envelope -->
+<div class="letter-container absolute inset-0 flex items-end justify-center pb-8 pointer-events-none">
+<div class="letter w-11/12 h-4/5 bg-milk rounded-t-lg shadow-2xl border-2 border-blush/30 overflow-hidden">
+<!-- Letter content will be revealed after morph -->
+<div class="letter-preview h-full flex items-center justify-center">
+<svg fill="none" height="60" viewbox="0 0 24 24" width="60" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="#8B1538" opacity="0.2"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="scroll-indicator absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 sm:gap-3 text-blush/60">
+<span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] font-lato font-light">Scrollen zum Entfalten</span>
+<div class="w-px h-12 sm:h-16 bg-gradient-to-b from-blush/60 to-transparent animate-pulse"></div>
+</div>
+</section>
+<!-- Expanded Letter Content (becomes full-screen background after morph) -->
+<section class="letter-content opacity-0 min-h-screen bg-milk relative overflow-hidden">
+<!-- Decorative Background Pattern -->
+<div aria-hidden="true" class="absolute inset-0 opacity-5 pointer-events-none parallax-bg" data-speed="0.2">
+<svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="100" id="hearts-bg" patternunits="userSpaceOnUse" width="100" x="0" y="0">
+<text fill="#8B1538" font-size="24" opacity="0.3" x="20" y="40">❤</text>
+<text fill="#FFE5E5" font-size="18" opacity="0.4" x="60" y="80">💕</text>
+</pattern>
+</defs>
+<rect fill="url(#hearts-bg)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<!-- Hero Section: For [Partner Name] -->
+<div class="hero-section relative z-10 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-12 sm:py-16 md:py-20 text-center reveal-content zoom-section">
+<div class="max-w-4xl w-full space-y-8 sm:space-y-10 md:space-y-12">
+<div class="space-y-4 sm:space-y-5 md:space-y-6">
+<p class="text-xs sm:text-sm uppercase tracking-[0.3em] sm:tracking-[0.4em] text-velvet/60 font-lato font-light px-2">Ein Liebesbrief für dich</p>
+<h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-playfair font-bold tracking-tight leading-none text-velvet heart-decoration px-2">
+                        Meine Liebste<br/>
+<span class="italic font-light">Canim Benim Ilayda</span>
+</h1>
+<p class="text-base sm:text-lg md:text-xl text-velvet/70 font-lato max-w-2xl mx-auto leading-relaxed px-4">
+                        Jeder Moment mit dir ist eine Seite in unserer Geschichte. Das ist unsere Reise und Erinnerung für Erinnerung entfaltet sie sich für dich. 💕
+                    </p>
+<div class="flex justify-center gap-3 sm:gap-4 mt-6 sm:mt-8">
+<span class="text-2xl sm:text-3xl md:text-4xl animate-bounce parallax-decoration" data-speed="0.7" style="animation-delay: 0s;">💖</span>
+<span class="text-2xl sm:text-3xl md:text-4xl animate-bounce parallax-decoration" data-speed="0.8" style="animation-delay: 0.2s;">✨</span>
+<span class="text-2xl sm:text-3xl md:text-4xl animate-bounce parallax-decoration" data-speed="0.7" style="animation-delay: 0.4s;">💕</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Section: Relationship Milestones -->
+<div class="timeline-section relative z-10 py-12 sm:py-16 md:py-20 px-4 sm:px-6 reveal-content zoom-section">
+<div class="max-w-4xl mx-auto w-full">
+<h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-center mb-12 sm:mb-16 md:mb-20 text-velvet heart-decoration px-2">Unsere Reise</h2>
+<div class="timeline-container relative">
+<!-- Vertical Line -->
+<div class="timeline-line absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-velvet/30 via-blush/50 to-velvet/30 -translate-x-1/2 parallax-line" data-speed="0.15"></div>
+<!-- Timeline Events -->
+<div class="timeline-event flex items-center mb-12 sm:mb-14 md:mb-16 relative">
+<div class="timeline-content w-full sm:w-5/12 text-center sm:text-right pr-0 sm:pr-8">
+<h3 class="text-xl sm:text-2xl font-playfair font-semibold text-velvet mb-2">Unser erstes Date</h3>
+<p class="text-xs sm:text-sm text-velvet/70 font-lato mb-1">09. August. 2022 circa 21:27</p>
+<p class="text-sm sm:text-base text-velvet/60 font-lato leading-relaxed">Wir haben uns relativ spät getroffen, nachdem ich vom Urlaub zurückkam. Wir hatten keine Sitzplätze und haben uns am Cafe gegenüber vom Breuninger gesetzt. Ich weiß noch wie aufgeregt ich war, das war mein erstes Date überhaupt. Oder das erste Private treffen mit einem Mädchen jemals.</p>
+</div>
+<div class="timeline-dot absolute left-1/2 sm:left-1/2 -translate-x-1/2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-velvet border-4 border-milk shadow-lg z-10 parallax-dot" data-speed="0.25"></div>
+<div class="hidden sm:block w-5/12"></div>
+</div>
+<div class="timeline-event flex items-center mb-12 sm:mb-14 md:mb-16 relative flex-row-reverse">
+<div class="timeline-content w-full sm:w-5/12 text-center sm:text-left pl-0 sm:pl-8">
+<h3 class="text-xl sm:text-2xl font-playfair font-semibold text-velvet mb-2">Das erste mal "Ich liebe dich"</h3>
+<p class="text-xs sm:text-sm text-velvet/70 font-lato mb-1">Juli 2022</p>
+<p class="text-sm sm:text-base text-velvet/60 font-lato leading-relaxed">Wir waren in Amman, bei Rahaf zuhause. Wir hatten telefoniert, ich war im Wohnzimmer am schlafen auf einer Matratze, damit wir telefonieren können. Wir wollten uns 'Ich Liebe dich' sagen, aber haben uns nicht getraut. Du hast gesagt, wenn du sagst sag ich auch. Ich hab es auf Türkisch gesagt, weil es mir einfacher fiel. Du hast es nicht erwidert und wolltest dann schlafen gehen. HAHAH</p>
+</div>
+<div class="timeline-dot absolute left-1/2 sm:left-1/2 -translate-x-1/2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-velvet border-4 border-milk shadow-lg z-10 parallax-dot" data-speed="0.25"></div>
+<div class="hidden sm:block w-5/12"></div>
+</div>
+<div class="timeline-event flex items-center mb-12 sm:mb-14 md:mb-16 relative">
+<div class="timeline-content w-full sm:w-5/12 text-center sm:text-right pr-0 sm:pr-8">
+<h3 class="text-xl sm:text-2xl font-playfair font-semibold text-velvet mb-2">Erstes „Ich liebe dich“ über Whatsapp</h3>
+<p class="text-xs sm:text-sm text-velvet/70 font-lato mb-1">25. August 2022</p>
+<p class="text-sm sm:text-base text-velvet/60 font-lato leading-relaxed">Über Whatsapp hab ich das erste mal 'Hab dich lieb' geschrieben, weil ich so aufgeregt war zu sagen, ❤️ ich liebe dich hehe...</p>
+</div>
+<div class="timeline-dot absolute left-1/2 sm:left-1/2 -translate-x-1/2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-velvet border-4 border-milk shadow-lg z-10 parallax-dot" data-speed="0.25"></div>
+<div class="hidden sm:block w-5/12"></div>
+</div>
+<div class="timeline-event flex items-center mb-12 sm:mb-14 md:mb-16 relative flex-row-reverse">
+<div class="timeline-content w-full sm:w-5/12 text-center sm:text-left pl-0 sm:pl-8">
+<h3 class="text-xl sm:text-2xl font-playfair font-semibold text-velvet mb-2">Das erste mal über Heiraten reden</h3>
+<p class="text-xs sm:text-sm text-velvet/70 font-lato mb-1">20. Juli 2022</p>
+<p class="text-sm sm:text-base text-velvet/60 font-lato leading-relaxed">Du hast gesagt: "Ich sage dir falls wir heiraten sollten ich hole 2 Katzen" HAHAHAHA Das war das aller erste mal, als wir über das heiraten gesprochen hatten. Und bald Inshallah ist es realität. ❤️❤️</p>
+</div>
+<div class="timeline-dot absolute left-1/2 sm:left-1/2 -translate-x-1/2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-velvet border-4 border-milk shadow-lg z-10 parallax-dot" data-speed="0.25"></div>
+<div class="hidden sm:block w-5/12"></div>
+</div>
+<div class="timeline-event flex items-center relative">
+<div class="timeline-content w-full sm:w-5/12 text-center sm:text-right pr-0 sm:pr-8">
+<h3 class="text-xl sm:text-2xl font-playfair font-semibold text-velvet mb-2">Heute &amp; für immer</h3>
+<p class="text-xs sm:text-sm text-velvet/70 font-lato mb-1">14. Februar 2026</p>
+<p class="text-sm sm:text-base text-velvet/60 font-lato leading-relaxed">Heute sitze ich hier, und denke daran, wie sehr du mir ans Herz gewachsen bist. Du bist der Wundervollste Mensch den es nur gibt. Du bist mein Leben. Ich Liebe dich, danke für alles.❤️</p>
+</div>
+<div class="timeline-dot absolute left-1/2 sm:left-1/2 -translate-x-1/2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-velvet border-4 border-milk shadow-lg z-10 animate-pulse parallax-dot" data-speed="0.25"></div>
+<div class="hidden sm:block w-5/12"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Gallery Section: Polaroid-Style Masonry Grid -->
+<div class="gallery-section relative z-10 py-12 sm:py-16 md:py-20 px-4 sm:px-6 reveal-content zoom-section">
+<div class="max-w-6xl mx-auto w-full">
+<h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-center mb-12 sm:mb-16 md:mb-20 text-velvet heart-decoration px-2">Unsere Erinnerungen</h2>
+<!-- Heart-shaped flex layout -->
+<div class="heart-grid">
+<!-- Row 1: Top lobes - 2 cards with gap -->
+<div class="heart-row heart-row-lobes">
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">💕</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Du hast<br/>
+<span class="text-[0.7rem]">mein Herz gestohlen</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Romantic couple" class="w-full h-full object-cover" src="https://cdn.prod.www.spiegel.de/images/31f8c378-c39e-4f74-ad98-5c080ef9e8df_w960_r1.778_fpx48_fpy49.webp"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Unsere ersten Telefonate.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">💃</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Tanzen<br/>
+<span class="text-[0.7rem]">durchs Leben</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Couple dancing" class="w-full h-full object-cover" src="https://img.rocket.new/generatedImages/rocket_gen_img_12554434f-1770640317986.png"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Eines Tages unser Hochzeitstanz</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2: Upper middle - 5 cards -->
+<div class="heart-row">
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">☕</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Du bist mein<br/>
+<span class="text-[0.7rem]">Koffein</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Coffee date" class="w-full h-full object-cover" src="https://img.rocket.new/generatedImages/rocket_gen_img_190a8c25b-1767830236528.png"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Starbucks Dates</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">🎭</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Jeder Moment<br/>
+<span class="text-[0.7rem]">ist magisch</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Theater night" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1573825739444-6b1cc5e84b3e"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Kinoabend</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">🌃</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Du bringst<br/>
+<span class="text-[0.7rem]">meine Welt zum Leuchten</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Library date" class="w-full h-full object-cover" src="https://www1.wdr.de/lokalzeit/heimatliebe/koeln-panorama-hohenzollernbruecke-sonnenuntergang-100~_v-gseagaleriexl.jpg"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Städe Trips</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">📚</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Du bist meine<br/>
+<span class="text-[0.7rem]">Lieblingsgeschichte</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Art gallery" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1730215416816-b6cc16d82350"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Museum</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">⛰️</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Der Aufstieg<br/>
+<span class="text-[0.7rem]">lohnt sich mit dir</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Mountain adventure" class="w-full h-full object-cover" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Mt._Kilimanjaro_12.2006.jpg/1280px-Mt._Kilimanjaro_12.2006.jpg"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Eines Tages der Kilimandscharo</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3: Middle - 5 cards -->
+<div class="heart-row">
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">🎵</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Du bist mein<br/>
+<span class="text-[0.7rem]">Lieblingslied</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Concert" class="w-full h-full object-cover" src="https://img.sparknews.funkemedien.de/411192638/411192638_1771066511_v16_9_1200.webp"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Bald unser erstes Konzert 'Apache'</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">🍦</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Süß wie<br/>
+<span class="text-[0.7rem]">der Sommer</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Ice cream date" class="w-full h-full object-cover" src="https://dmitte.de/wp-content/uploads/2018/09/unbenannt-8969-768x512.jpg"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Bubble Tea Date</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">🎢</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Das Leben ist eine Fahrt<br/>
+<span class="text-[0.7rem]">mit dir</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Amusement park" class="w-full h-full object-cover" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Eingangspforte_moviepark.png/1280px-Eingangspforte_moviepark.png"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Moviepark Trip</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">🎬</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Unsere Liebe<br/>
+<span class="text-[0.7rem]">ist ein Film</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Movie night" class="w-full h-full object-cover" src="https://www.sky.de/static/img/filmhighlights/PAM_BTR_MAIN_1667410.jpg?impolicy=bp04_teaserdata_image_16_9"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Filemabende</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">🏠</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Zuhause ist<br/>
+<span class="text-[0.7rem]">mit dir</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Our home" class="w-full h-full object-cover" src="https://as1.ftcdn.net/jpg/02/78/49/00/1000_F_278490009_CWUEGgvAvE26RU0FuSRmwkQxpHajJQGM.jpg"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Du bist mein Zuhause</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 4: Tapering - 4 cards -->
+<div class="heart-row">
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">🦋</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Du gibst mir<br/>
+<span class="text-[0.7rem]">Schmetterlinge im Bauch</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Butterfly garden" class="w-full h-full object-cover" src="https://lh5.googleusercontent.com/proxy/5GgHKyFQtq7EORbqm5q53eplbuUEYxMyW13hDP7tKoRtjvvEAedUzzE42Rv5C-XV7c94lNVsIIrskcNgjxAwHVBWq2Qn1_L0TtOi4vZkCbpJPi6pi6gqt0yiLJ3zlFc"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Park Dates</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">🌟</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Du bist mein<br/>
+<span class="text-[0.7rem]">strahlender Stern</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Stargazing" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1648490794393-1a2a976146ce"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Eines Tages in die Sterne schauen</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">🎁</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Du bist mein<br/>
+<span class="text-[0.7rem]">größtes Geschenk</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Special moment" class="w-full h-full object-cover" src="https://as2.ftcdn.net/jpg/01/21/58/49/1000_F_121584981_PxVNaxzZqziB85ptLonIR41PZOGTmQR2.jpg"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Jeder Moment mit dir ist ein Geschenk</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">🌹</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Für immer<br/>
+<span class="text-[0.7rem]">und ewig</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Rose" class="w-full h-full object-cover" src="https://www.blumenshop.de/media/catalog/product/cache/2a71f149df63c21acaeaca054470e23d/2/0/20190066-20-rosa-rosen-int.webp"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Für immer</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 5: Lower taper - 2 cards -->
+<div class="heart-row">
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">💍</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Zusammen<br/>
+<span class="text-[0.7rem]">für immer</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Together" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1673515336414-0db19994707f"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Zusammen</p>
+</div>
+</div>
+</div>
+</div>
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">🌙</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Du bist mein<br/>
+<span class="text-[0.7rem]">Mondlicht</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Moonlight walk" class="w-full h-full object-cover" src="https://www.inizio-concepts.com/img/tipps/blog/reise/duesseldorf/rheinpromenade-2.jpg"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Spaziergang am Abend</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 6: Bottom point - 1 card -->
+<div class="heart-row">
+<div class="heart-card">
+<div class="flip-card-container perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
+<div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d">
+<div class="flip-card-front absolute w-full h-full bg-white shadow-xl backface-hidden flex items-center justify-center">
+<div class="text-center">
+<div class="text-xl mb-1 animate-pulse">❤️</div>
+<p class="font-playfair text-[0.85rem] text-velvet italic leading-tight">
+                                                Für immer<br/>
+<span class="text-[0.7rem]">and always yours</span>
+</p>
+</div>
+</div>
+<div class="flip-card-back absolute w-full h-full bg-white shadow-xl backface-hidden rotateY-180">
+<div class="polaroid-image bg-blush/20 overflow-hidden">
+<img alt="Forever yours" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1686216464646-0aff8f6aa7af"/>
+</div>
+<p class="text-center font-lato text-[10px] text-velvet/70 italic">Für immer dein</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Closing Message -->
+<div class="closing-section relative z-10 py-16 sm:py-24 md:py-32 px-4 sm:px-6 text-center reveal-content zoom-section">
+<div class="max-w-3xl mx-auto w-full space-y-6 sm:space-y-7 md:space-y-8">
+<h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-playfair font-bold text-velvet italic heart-decoration px-2">Für immer dein</h2>
+<p class="text-lg sm:text-xl md:text-2xl text-velvet/70 font-lato leading-relaxed px-4">
+                    Jeder einzelne Tag mit dir fühlt sich für mich wie etwas ganz Besonderes an. Nicht, weil immer alles perfekt ist, sondern weil ich ihn mit dir teilen darf, mit deinem Lachen, deiner Wärme und dieser Art, wie du selbst die kleinen Momente groß machst.
+
+Danke, dass du nicht nur meine Frau bist, sondern auch meine Vertraute, mein bester Freund und der Mensch, bei dem ich ganz ich selbst sein kann. Mit dir fühlt sich Zuhause nicht wie ein Ort an, sondern wie ein Gefühl.
+
+Ich bin unendlich dankbar, dass wir unseren Weg gemeinsam gehen. Du bist mein Herz, mein Halt und das Schönste, was mir je passiert ist.
+Mein Canim benim, für immer.💝
+                </p>
+<div class="pt-6 sm:pt-7 md:pt-8 flex justify-center gap-4 sm:gap-5 md:gap-6">
+<span class="text-3xl sm:text-4xl md:text-5xl" style="animation: cute-bounce 2s ease-in-out infinite; animation-delay: 0s;">💕</span>
+<svg class="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 mx-auto text-velvet/30" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+</svg>
+<span class="text-3xl sm:text-4xl md:text-5xl" style="animation: cute-bounce 2s ease-in-out infinite; animation-delay: 1s;">💖</span>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<!-- Valentine Question -->
+<div class="valentine-question-section relative z-10 py-16 sm:py-24 md:py-32 px-4 sm:px-6 text-center reveal-content zoom-section">
+<div class="max-w-2xl mx-auto w-full space-y-8 sm:space-y-10 md:space-y-12">
+<h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-velvet mb-8 sm:mb-12 md:mb-16 heart-decoration px-2">
+                    Willst du mein Valentin sein?
+                </h2>
+<div class="button-container relative flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 min-h-[200px] sm:min-h-[140px] md:min-h-[120px] px-2">
+<!-- Yes Button -->
+<button aria-label="Tippe auf Ja, um mein Valentin zu sein" class="valentine-btn yes-btn bg-velvet text-milk px-6 sm:px-8 md:px-12 py-2.5 sm:py-3 md:py-4 rounded-full font-lato font-bold text-sm sm:text-base md:text-lg hover:bg-velvet/90 transform hover:scale-110 transition-all duration-300 shadow-2xl border-4 border-velvet/20 relative z-10 w-full sm:w-auto" id="yes-button">
+                        Ja! 💖
+                    </button>
+<!-- No Button (moves on hover, stays visible with higher z-index) -->
+<button aria-label="Nein-Button, der ausweicht, wenn du ihn antippen willst" class="valentine-btn no-btn bg-white text-velvet px-6 sm:px-8 md:px-12 py-2.5 sm:py-3 md:py-4 rounded-full font-lato font-bold text-sm sm:text-base md:text-lg border-4 border-velvet/30 shadow-2xl transition-all duration-200 z-50 w-auto absolute" id="no-button" style="left: 50%; top: 55%; transform: translate(-50%, -50%);">
+                        Nein
+                    </button>
+</div>
+<div class="hidden mt-8 sm:mt-10 md:mt-12 space-y-3 sm:space-y-4 px-4" id="celebration-message">
+<div class="text-4xl sm:text-5xl md:text-6xl animate-bounce">💕</div>
+<p class="text-2xl sm:text-3xl md:text-4xl font-playfair font-bold text-velvet italic">Ich wusste, dass du Ja sagst!</p>
+<p class="text-base sm:text-lg text-velvet/70 font-lato">Du machst mich zum glücklichsten Menschen der Welt canim benim! 💖</p>
+</div>
+</div>
+</div>
+<script>
+            // GSAP ScrollTrigger Setup
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Envelope Animation Timeline
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: ".envelope-stage",
+                    start: "top top",
+                    end: "+=400%",
+                    scrub: 1,
+                    pin: true,
+                    onUpdate: (self) => {
+                        const progress = self.progress;
+                        
+                        // Fade out scroll indicator early
+                        if (progress > 0.05) {
+                            gsap.to('.scroll-indicator', { opacity: 0, duration: 0.3 });
+                        }
+                    }
+                }
+            });
+
+            // Step A: Flip envelope (0-20%)
+            tl.to(".envelope", {
+                rotateY: 180,
+                duration: 1,
+                ease: "power2.inOut"
+            }, 0);
+
+            // Step B: Open top flap (20-40%)
+            tl.to(".envelope-flap", {
+                rotateX: -180,
+                duration: 1,
+                ease: "power2.inOut"
+            }, 1);
+
+            // Step C: Slide letter out (40-60%)
+            tl.to(".letter-container", {
+                y: "-120%",
+                duration: 1,
+                ease: "power2.out"
+            }, 2);
+
+            // Step D: Morph - Fade envelope, expand letter (60-100%)
+            tl.to(".envelope", {
+                opacity: 0,
+                y: 100,
+                scale: 0.8,
+                duration: 0.8,
+                ease: "power2.in"
+            }, 3);
+
+            tl.to(".letter-content", {
+                opacity: 1,
+                duration: 0.8,
+                ease: "power2.out"
+            }, 3.2);
+
+            // Content Reveal Animations
+            gsap.utils.toArray('.reveal-content').forEach((section, index) => {
+                gsap.set(section, { opacity: 0, y: 60 });
+                
+                ScrollTrigger.create({
+                    trigger: section,
+                    start: "top 80%",
+                    onEnter: () => {
+                        gsap.to(section, {
+                            opacity: 1,
+                            y: 0,
+                            duration: 1.2,
+                            ease: "power3.out"
+                        });
+                    }
+                });
+            });
+
+            // Zoom In/Out Animations for Each Section
+            gsap.utils.toArray('.zoom-section').forEach((section, index) => {
+                // Initial state - slightly zoomed out
+                gsap.set(section, { scale: 0.95 });
+                
+                // Zoom in when entering viewport
+                ScrollTrigger.create({
+                    trigger: section,
+                    start: "top 80%",
+                    end: "top 20%",
+                    scrub: 1,
+                    onUpdate: (self) => {
+                        const progress = self.progress;
+                        // Zoom from 0.95 to 1.05 as it enters
+                        const scale = 0.95 + (progress * 0.1);
+                        gsap.to(section, {
+                            scale: scale,
+                            duration: 0.1,
+                            ease: "none"
+                        });
+                    }
+                });
+                
+                // Zoom out when leaving viewport
+                ScrollTrigger.create({
+                    trigger: section,
+                    start: "bottom 80%",
+                    end: "bottom 20%",
+                    scrub: 1,
+                    onUpdate: (self) => {
+                        const progress = self.progress;
+                        // Zoom from 1.05 to 0.95 as it leaves
+                        const scale = 1.05 - (progress * 0.1);
+                        gsap.to(section, {
+                            scale: scale,
+                            duration: 0.1,
+                            ease: "none"
+                        });
+                    }
+                });
+            });
+
+            // Timeline Dots Animation
+            gsap.utils.toArray('.timeline-dot').forEach((dot, index) => {
+                gsap.set(dot, { scale: 0 });
+                
+                ScrollTrigger.create({
+                    trigger: dot,
+                    start: "top 70%",
+                    onEnter: () => {
+                        gsap.to(dot, {
+                            scale: 1,
+                            duration: 0.6,
+                            ease: "back.out(1.7)",
+                            delay: index * 0.1
+                        });
+                    }
+                });
+            });
+
+            // Polaroid Cards Hover Effect Enhancement
+            document.querySelectorAll('.polaroid-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    gsap.to(card, {
+                        y: -10,
+                        duration: 0.3,
+                        ease: "power2.out"
+                    });
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, {
+                        y: 0,
+                        duration: 0.3,
+                        ease: "power2.out"
+                    });
+                });
+            });
+
+            // Valentine Question Interactive Buttons - Enhanced Bubble Effect
+            const yesButton = document.getElementById('yes-button');
+            const noButton = document.getElementById('no-button');
+            const celebrationMessage = document.getElementById('celebration-message');
+            const buttonContainer = document.querySelector('.button-container');
+
+            // Create audio context for celebration sound
+            let audioContext;
+            
+            function initAudioContext() {
+                if (!audioContext) {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            // Function to play celebration sound using Web Audio API
+            function playCelebrationSound() {
+                initAudioContext();
+                
+                // Create a simple melody for celebration
+                const notes = [
+                    { frequency: 523.25, duration: 0.15 }, // C5
+                    { frequency: 659.25, duration: 0.15 }, // E5
+                    { frequency: 783.99, duration: 0.15 }, // G5
+                    { frequency: 1046.50, duration: 0.3 }  // C6
+                ];
+                
+                let startTime = audioContext.currentTime;
+                
+                notes.forEach((note, index) => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = note.frequency;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.3, startTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + note.duration);
+                    
+                    oscillator.start(startTime);
+                    oscillator.stop(startTime + note.duration);
+                    
+                    startTime += note.duration;
+                });
+            }
+
+            // Function to play bubble burst sound
+            function playBurstSound() {
+                initAudioContext();
+                
+                // Create burst sound effect (pop/explosion)
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                const filter = audioContext.createBiquadFilter();
+                
+                oscillator.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Sharp burst sound
+                oscillator.frequency.setValueAtTime(150, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(50, audioContext.currentTime + 0.1);
+                
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(2000, audioContext.currentTime);
+                filter.frequency.exponentialRampToValueAtTime(100, audioContext.currentTime + 0.1);
+                
+                gainNode.gain.setValueAtTime(0.5, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.05);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.05);
+                
+                // Add white noise for realistic pop
+                const bufferSize = audioContext.sampleRate * 0.05;
+                const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+                const data = buffer.getChannelData(0);
+                
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                
+                const noise = audioContext.createBufferSource();
+                const noiseGain = audioContext.createGain();
+                const noiseFilter = audioContext.createBiquadFilter();
+                
+                noise.buffer = buffer;
+                noise.connect(noiseFilter);
+                noiseFilter.connect(noiseGain);
+                noiseGain.connect(audioContext.destination);
+                
+                noiseFilter.type = 'highpass';
+                noiseFilter.frequency.value = 1000;
+                
+                noiseGain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                noiseGain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.05);
+                
+                noise.start(audioContext.currentTime);
+                noise.stop(audioContext.currentTime + 0.05);
+            }
+
+            // Function to trigger confetti explosion
+            function triggerConfetti() {
+                // Multiple confetti bursts for dramatic effect
+                const duration = 3000;
+                const animationEnd = Date.now() + duration;
+                const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
+
+                function randomInRange(min, max) {
+                    return Math.random() * (max - min) + min;
+                }
+
+                const interval = setInterval(function() {
+                    const timeLeft = animationEnd - Date.now();
+
+                    if (timeLeft <= 0) {
+                        return clearInterval(interval);
+                    }
+
+                    const particleCount = 50 * (timeLeft / duration);
+                    const particleCount2 = 50 * (timeLeft / duration);
+
+                    // Launch confetti from different positions
+                    confetti({
+                        ...defaults,
+                        particleCount,
+                        origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                        colors: ['#FFE5E5', '#8B1538', '#FFF8F0', '#FF69B4', '#FF1493']
+                    });
+                    
+                    confetti({
+                        ...defaults,
+                        particleCount,
+                        origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                        colors: ['#FFE5E5', '#8B1538', '#FFF8F0', '#FF69B4', '#FF1493']
+                    });
+                }, 250);
+
+                // Heart-shaped confetti burst
+                confetti({
+                    particleCount: 100,
+                    spread: 160,
+                    origin: { y: 0.6 },
+                    colors: ['#FFE5E5', '#8B1538', '#FFF8F0', '#FF69B4', '#FF1493'],
+                    shapes: ['circle'],
+                    scalar: 1.2,
+                    zIndex: 9999
+                });
+            }
+
+            // Bubble expansion tracking
+            let noAttempts = 0;
+            const maxAttempts = 8; // Number of attempts before bubble bursts
+            let currentScale = 1;
+            let hasBurst = false;
+
+            // Function to expand Yes button like a bubble
+            function expandYesBubble() {
+                if (hasBurst) return;
+                
+                noAttempts++;
+                
+                // Calculate new scale - exponential growth
+                const scaleIncrement = 0.4 + (noAttempts * 0.15);
+                currentScale += scaleIncrement;
+                
+                // Add pulsating effect
+                gsap.to(yesButton, {
+                    scale: currentScale,
+                    duration: 0.5,
+                    ease: "elastic.out(1, 0.5)",
+                    boxShadow: `0 0 ${20 + noAttempts * 10}px rgba(139, 21, 56, 0.${30 + noAttempts * 5})`
+                });
+                
+                // Add subtle floating animation
+                gsap.to(yesButton, {
+                    y: Math.sin(noAttempts) * 10,
+                    duration: 1,
+                    ease: "sine.inOut",
+                    repeat: -1,
+                    yoyo: true
+                });
+                
+                // Check if bubble should burst
+                if (noAttempts >= maxAttempts) {
+                    burstBubble();
+                }
+            }
+
+            // Function to burst the bubble and cover viewport
+            function burstBubble() {
+                hasBurst = true;
+        
+                // Get viewport dimensions
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+        
+                // Calculate scale needed to cover viewport
+                const buttonRect = yesButton.getBoundingClientRect();
+                const scaleX = vw / buttonRect.width;
+                const scaleY = vh / buttonRect.height;
+                const finalScale = Math.max(scaleX, scaleY) * 1.5;
+        
+                // Position button at center of viewport
+                const buttonCenterX = buttonRect.left + buttonRect.width / 2;
+                const buttonCenterY = buttonRect.top + buttonRect.height / 2;
+                const viewportCenterX = vw / 2;
+                const viewportCenterY = vh / 2;
+                const translateX = viewportCenterX - buttonCenterX;
+                const translateY = viewportCenterY - buttonCenterY;
+        
+                // Make button fixed and bring to front (but below No button)
+                yesButton.style.position = 'fixed';
+                yesButton.style.zIndex = '9999';
+                yesButton.style.left = `${buttonCenterX}px`;
+                yesButton.style.top = `${buttonCenterY}px`;
+                yesButton.style.transform = 'translate(-50%, -50%)';
+        
+                // Animate to fill viewport
+                gsap.to(yesButton, {
+                    scale: finalScale,
+                    x: translateX,
+                    y: translateY,
+                    duration: 1,
+                    ease: "power2.inOut",
+                    borderRadius: '0%',
+                    onUpdate: function() {
+                        // Create ripple effect during expansion
+                        if (this.progress() < 0.8) {
+                            yesButton.style.boxShadow = `0 0 ${100 * this.progress()}px rgba(139, 21, 56, ${0.8 - this.progress() * 0.5})`;
+                        }
+                    },
+                    onComplete: () => {
+                        // NOW hide No button before triggering burst effect
+                        gsap.to(noButton, {
+                            opacity: 0,
+                            scale: 0,
+                            duration: 0.3,
+                            ease: "back.in(2)",
+                            onComplete: () => {
+                                // Trigger burst effect after No button is hidden
+                                triggerBurstEffect();
+                            }
+                        });
+                    }
+                });
+        
+                // Play burst sound
+                playBurstSound();
+            }
+
+            // Function to trigger burst effect
+            function triggerBurstEffect() {
+                // Create particle burst effect
+                const particleCount = 50;
+                const particles = [];
+        
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.style.position = 'fixed';
+                    particle.style.width = '20px';
+                    particle.style.height = '20px';
+                    particle.style.borderRadius = '50%';
+                    particle.style.backgroundColor = ['#FFE5E5', '#8B1538', '#FFF8F0', '#FF69B4'][Math.floor(Math.random() * 4)];
+                    particle.style.left = '50%';
+                    particle.style.top = '50%';
+                    particle.style.zIndex = '10001';
+                    particle.style.pointerEvents = 'none';
+                    document.body.appendChild(particle);
+                    particles.push(particle);
+        
+                    // Animate particle outward
+                    const angle = (Math.PI * 2 * i) / particleCount;
+                    const distance = window.innerWidth;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+        
+                    gsap.to(particle, {
+                        x: tx,
+                        y: ty,
+                        opacity: 0,
+                        scale: Math.random() * 2 + 1,
+                        duration: 1.5,
+                        ease: "power2.out",
+                        onComplete: () => {
+                            particle.remove();
+                        }
+                    });
+                }
+        
+                // Trigger confetti
+                triggerConfetti();
+        
+                // Play celebration sound
+                playCelebrationSound();
+        
+                // Fade out Yes button and show celebration
+                gsap.to(yesButton, {
+                    opacity: 0,
+                    duration: 0.8,
+                    delay: 0.5,
+                    onComplete: () => {
+                        yesButton.style.display = 'none';
+                        celebrationMessage.classList.remove('hidden');
+                        // On mobile the fixed celebration text can overlap with the section headline.
+                        // We turn it into a centered overlay AND hide the question headline/buttons beneath.
+                        const questionSection = document.querySelector('.valentine-question-section');
+                        const questionTitle = questionSection?.querySelector('h2');
+                        const questionButtons = questionSection?.querySelector('.button-container');
+
+                        if (questionTitle) {
+                            questionTitle.style.opacity = '0';
+                            questionTitle.style.pointerEvents = 'none';
+                        }
+                        if (questionButtons) {
+                            questionButtons.style.opacity = '0';
+                            questionButtons.style.pointerEvents = 'none';
+                        }
+
+                        // Turn celebration into a full-screen overlay so it can never be cut off on mobile.
+                        // The inner card gets a max-height and becomes scrollable if text is long.
+                        celebrationMessage.style.position = 'fixed';
+                        celebrationMessage.style.inset = '0';
+                        celebrationMessage.style.zIndex = '10002';
+
+                        // IMPORTANT (mobile): the overlay itself must be the scroll container.
+                        // We lock the background page, but allow scrolling inside this overlay.
+                        celebrationMessage.style.display = 'block';
+                        celebrationMessage.style.overflowY = 'auto';
+                        celebrationMessage.style.webkitOverflowScrolling = 'touch';
+
+                        // Safe-area aware padding (iPhone notch/home-bar)
+                        celebrationMessage.style.padding = 'calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))';
+                        celebrationMessage.style.background = 'rgba(255, 245, 248, 0.86)';
+                        celebrationMessage.style.backdropFilter = 'blur(8px)';
+
+                        // Prevent the page behind from scrolling while overlay is open.
+                        document.documentElement.style.overflow = 'hidden';
+                        document.body.style.overflow = 'hidden';
+
+                        // Wrap existing content into a card once.
+                        let card = celebrationMessage.querySelector('.celebration-card');
+                        if (!card) {
+                            card = document.createElement('div');
+                            card.className = 'celebration-card';
+                            // Move all current children into the card
+                            while (celebrationMessage.firstChild) {
+                                card.appendChild(celebrationMessage.firstChild);
+                            }
+                            celebrationMessage.appendChild(card);
+                        }
+
+                        card.style.width = 'min(92vw, 560px)';
+                        card.style.margin = '0 auto';
+                        card.style.maxHeight = 'calc(100vh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))';
+                        card.style.overflow = 'auto';
+                        card.style.webkitOverflowScrolling = 'touch';
+                        card.style.padding = '18px 18px';
+                        card.style.borderRadius = '18px';
+                        card.style.background = 'rgba(255, 248, 240, 0.94)';
+                        card.style.boxShadow = '0 18px 50px rgba(139, 21, 56, 0.22)';
+                        card.style.textAlign = 'center';
+                        
+                        gsap.from(card, {
+                            scale: 0,
+                            opacity: 0,
+                            duration: 0.8,
+                            ease: "back.out(1.7)"
+                        });
+                    }
+                });
+            }
+
+            // Yes button direct click handler
+            yesButton.addEventListener('click', () => {
+                if (!hasBurst) {
+                    // If clicked before burst, trigger burst immediately
+                    noAttempts = maxAttempts;
+                    burstBubble();
+                }
+            });
+
+            // No button movement logic with bubble expansion
+            let moveAttempts = 0;
+        
+            
+            function moveNoButton() {
+                moveAttempts++;
+
+                // Expand Yes button bubble
+                expandYesBubble();
+
+                // Ensure the arena is the positioning context
+                buttonContainer.style.position = 'relative';
+                noButton.style.position = 'absolute';
+
+                // After the first move we stop centering via translate(-50%, -50%)
+                noButton.style.transform = 'translate(0, 0)';
+
+                const containerRect = buttonContainer.getBoundingClientRect();
+                const buttonRect = noButton.getBoundingClientRect();
+
+                const padding = 10;
+
+                // Compute max positions inside the container
+                const maxLeft = Math.max(padding, containerRect.width - buttonRect.width - padding);
+                const maxTop  = Math.max(padding, containerRect.height - buttonRect.height - padding);
+
+                // Pick a random spot (avoid tiny moves)
+                let left, top;
+                let tries = 0;
+                const prevLeft = parseFloat(noButton.style.left) || (containerRect.width / 2);
+                const prevTop  = parseFloat(noButton.style.top)  || (containerRect.height / 2);
+
+                do {
+                    left = padding + Math.random() * (maxLeft - padding);
+                    top  = padding + Math.random() * (maxTop - padding);
+                    tries++;
+                } while (tries < 10 && Math.hypot(left - prevLeft, top - prevTop) < 40);
+
+                // Animate to the new position (no translate-x/y needed)
+                gsap.to(noButton, {
+                    left: left,
+                    top: top,
+                    duration: 0.28,
+                    ease: "power2.out",
+                    rotation: Math.random() * 14 - 7
+                });
+
+                // Change button text based on attempts
+                if (noAttempts >= maxAttempts - 1) {
+                    noButton.textContent = "Zu spät! 💥";
+                } else if (moveAttempts > 10) {
+                    noButton.textContent = "Immer noch nein! 😜";
+                } else if (moveAttempts > 5) {
+                    noButton.textContent = "Netter Versuch! 😏";
+                } else {
+                    noButton.textContent = "Nein";
+                }
+            }
+
+            
+            // Handle window resize for responsive button positioning
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => {
+                    if (!hasBurst) {
+                        // Reset button position on resize
+                        gsap.set(noButton, { left: '50%', top: '55%', rotation: 0, clearProps: 'transform' });
+                        noButton.style.transform = 'translate(-50%, -50%)';
+                        moveAttempts = 0;
+                    }
+                }, 100);
+            });
+        
+            // Desktop: No button hover handler - expands Yes button
+            noButton.addEventListener('mouseenter', moveNoButton);
+
+            // Pointer Events (besser für Handy): bei Touch sofort ausweichen
+            noButton.addEventListener('pointerdown', (e) => {
+                // Touch/Pen: ausweichen, aber nicht bei Maus-Klick (da gibt's schon Hover)
+                if (e.pointerType && e.pointerType !== 'mouse') {
+                    e.preventDefault();
+                    moveNoButton();
+                }
+            }, { passive: false });
+
+
+            // Mobile & Desktop: No button click/tap handler - also expands Yes button
+            noButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                moveNoButton();
+            });
+
+            // Mobile: Add touch event handlers for better mobile experience
+            noButton.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                moveNoButton();
+            }, { passive: false });
+
+            // Prevent default touch behavior to avoid scrolling when tapping No button
+            noButton.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+            }, { passive: false });
+
+            // Reduced Motion Fallback
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                gsap.set('.floating-heart', { animation: 'none' });
+                gsap.set('.reveal-content', { opacity: 1, y: 0 });
+            }
+
+            // Parallax Scrolling Effects - Depth-based movement
+            // Background layers move slower (creating depth)
+            gsap.utils.toArray('.parallax-bg').forEach((element) => {
+                const speed = element.dataset.speed || 0.2;
+                gsap.to(element, {
+                    y: () => window.innerHeight * speed,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+            });
+
+            // Floating hearts parallax (different speeds for depth)
+            gsap.utils.toArray('.parallax-layer').forEach((element) => {
+                const speed = parseFloat(element.dataset.speed) || 0.5;
+                gsap.to(element, {
+                    y: () => -(window.innerHeight * speed),
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: "body",
+                        start: "top top",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+            });
+
+            // Timeline line parallax (subtle movement)
+            gsap.utils.toArray('.parallax-line').forEach((element) => {
+                const speed = parseFloat(element.dataset.speed) || 0.15;
+                gsap.to(element, {
+                    y: () => window.innerHeight * speed,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+            });
+
+            // Timeline dots parallax (moderate movement)
+            gsap.utils.toArray('.parallax-dot').forEach((element) => {
+                const speed = parseFloat(element.dataset.speed) || 0.25;
+                gsap.to(element, {
+                    y: () => -(window.innerHeight * speed * 0.3),
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+            });
+
+            // Decorative elements parallax (faster movement for foreground feel)
+            gsap.utils.toArray('.parallax-decoration').forEach((element) => {
+                const speed = parseFloat(element.dataset.speed) || 0.7;
+                gsap.to(element, {
+                    y: () => -(window.innerHeight * speed * 0.2),
+                    x: () => Math.sin(speed * Math.PI) * 20,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+            });
+
+        
+            // Memories: tap-to-expand (one at a time)
+            document.addEventListener('DOMContentLoaded', () => {
+                const cards = Array.from(document.querySelectorAll('.flip-card-container'));
+                if (!cards.length) return;
+
+                cards.forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        // Only affect the memories cards
+                        // (they all share flip-card-container, but that's fine here)
+                        const isExpanded = card.classList.contains('expanded');
+                        cards.forEach(c => c.classList.remove('expanded'));
+                        if (!isExpanded) card.classList.add('expanded');
+                    }, { passive: true });
+                });
+            });
+
+</script>
+<script id="dhws-dataInjector" src="/public/dhws-data-injector.js"></script>
+</section></body>
+</html>
